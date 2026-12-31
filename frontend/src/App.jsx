@@ -19,6 +19,9 @@ ChartJS.register(
   Legend
 );
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "https://cloudwise-backend-3acx.onrender.com";
+
 function App() {
   const [users, setUsers] = useState(100);
   const [peakReqPerSec, setPeakReqPerSec] = useState(100);
@@ -54,7 +57,7 @@ function App() {
       setScenariosError("");
 
       const response = await axios.get(
-        "https://cloud-project-sem-3.onrender.com"
+        `${API_BASE_URL}/api/scenarios`
       );
 
       setSavedScenarios(response.data.scenarios || []);
@@ -79,7 +82,7 @@ function App() {
       setScenariosError("");
 
       await axios.delete(
-        `http://localhost:5000/api/scenarios/${id}`
+        `${API_BASE_URL}/api/scenarios/${id}`
       );
 
       setSuccess("Scenario deleted successfully!");
@@ -106,7 +109,7 @@ function App() {
       setSuccess("");
 
       const response = await axios.post(
-        "http://localhost:5000/api/estimate",
+        `${API_BASE_URL}/api/estimate`,
         {
           users: Number(users),
           peakReqPerSec: Number(peakReqPerSec),
@@ -147,7 +150,7 @@ function App() {
       setSuccess("");
 
       const response = await axios.post(
-        "http://localhost:5000/api/scenarios",
+        `${API_BASE_URL}/api/scenarios`,
         {
           scenarioName: scenarioName.trim(),
 
