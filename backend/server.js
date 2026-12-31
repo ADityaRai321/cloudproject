@@ -21,6 +21,16 @@ app.get("/", (req, res) => {
   res.send("CloudWise Backend is Running!");
 });
 
+// Health Check Route
+app.get("/health", (req, res) => {
+  res.json({
+    status: "ok",
+    roll_no: "2500320100095",
+    problem: "CloudWise",
+    commit: process.env.RENDER_GIT_COMMIT || "unknown",
+  });
+});
+
 // Test API Route
 app.get("/api/test", (req, res) => {
   res.json({
